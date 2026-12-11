@@ -15,8 +15,15 @@ export interface LessonSection {
   body: L[];
 }
 
+/** What the "Explore" section shows. */
+export type Explore =
+  | { kind: "sky-explorer" }
+  | { kind: "tools"; tools: string[]; prompt: L };
+
 export interface Lesson {
   id: string;
+  /** Position within its path (1-based). */
+  number: number;
   slug: string;
   pathSlug: string;
   unit: string;
@@ -28,7 +35,8 @@ export interface Lesson {
   sections: LessonSection[];
   vocabulary: string[]; // glossary IDs
   workedExample: { heading: L; body: L[] };
-  activity: { heading: L; intro: L; steps: L[] };
+  explore: Explore;
+  activity: { heading: L; intro: L; steps: L[]; link?: { label: L; href: string } };
   observationFields: { id: string; label: L }[];
   misconceptions: L[];
   quiz: QuizQuestion[];
@@ -39,6 +47,7 @@ export interface Lesson {
 
 export const observingTheSky: Lesson = {
   id: "LP01-U01-L01",
+  number: 1,
   slug: "observing-the-sky",
   pathSlug: "astronomy-foundations",
   unit: "U01",
@@ -150,7 +159,9 @@ export const observingTheSky: Lesson = {
       },
     ],
   },
+  explore: { kind: "sky-explorer" },
   activity: {
+    link: { label: { en: "Official Stellarium guide", ar: "دليل Stellarium الرسمي" }, href: "https://stellarium.org/guide/" },
     heading: { en: "Try it", ar: "نشاط تطبيقي" },
     intro: {
       en: "Use Stellarium or a printed local-sky chart. Record what you actually observe, and keep your interpretation separate.",
@@ -314,5 +325,3 @@ export const observingTheSky: Lesson = {
   },
 };
 
-export const lessons: Lesson[] = [observingTheSky];
-export const getLesson = (slug: string) => lessons.find((l) => l.slug === slug);

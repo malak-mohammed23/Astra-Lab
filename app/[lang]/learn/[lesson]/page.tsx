@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { LiveEmblem } from "@/components/LiveEmblem";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getLesson, lessons } from "@/content/lessons/observing-the-sky";
+import { getLesson, lessons, neighbours } from "@/content/lessons";
+import { tools } from "@/data/tools";
 import { getPath } from "@/data/curriculum";
 import { glossary } from "@/data/glossary";
 import { href, isLocale, locales, t } from "@/lib/i18n";
@@ -54,6 +55,10 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
   if (!lesson) notFound();
   const path = getPath(lesson.pathSlug)!;
   const ar = lang === "ar";
+  const { prev, next } = neighbours(lesson);
+  const lessonLabel = ar ? `الدرس ${lesson.number}` : `Lesson ${lesson.number}`;
+  const exploreTools =
+    lesson.explore.kind === "tools" ? lesson.explore.tools.map((id) => tools.find((x) => x.id === id)).filter((x) => x !== undefined) : [];
   const vocab = lesson.vocabulary.map((id) => glossary.find((g) => g.id === id)).filter(Boolean) as typeof glossary;
 
   const toc = [
@@ -75,7 +80,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
         items={[
           { label: ui.nav.academy, to: "/academy" },
           { label: path.title, to: `/academy/${path.slug}` },
-          { label: lesson.id },
+          { label: lessonLabel },
         ]}
       />
 
@@ -83,7 +88,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
       <header className="mb-14 grid items-end gap-10 border-b border-line pb-12 lg:grid-cols-[1fr_auto]">
         <div className="max-w-3xl">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm font-medium text-faint">{ar ? "الدرس الأول" : "Lesson 1"}</span>
+            <span className="text-sm font-medium text-faint">{lessonLabel}</span>
             <StatusBadge status="available" lang={lang} />
           </div>
           <h1 className="mt-5 font-display text-[2.5rem] leading-[1.05] sm:text-[3.3rem]">{t(lesson.title, lang)}</h1>
@@ -100,7 +105,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
             </Meta>
           </div>
         </div>
-        <LiveEmblem id="LP01" size={170} lang={lang} className="hidden lg:block" />
+        <LiveEmblem id={path.id} size={170} lang={lang} className="hidden lg:block" />
       </header>
 
       <div className="lg:grid lg:grid-cols-[1fr_230px] lg:gap-16">
@@ -176,15 +181,38 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
                   </li>
                 ))}
               </ol>
-              <a href="#explorer" className="mt-6 inline-flex items-center gap-2 text-sm text-accent hover:underline">
-                <IconCompass size={17} /> {ar ? "جرّب هذا المثال في المستكشف" : "Try it in the explorer"}
-              </a>
+              {lesson.explore.kind === "sky-explorer" && (
+                <a href="#explorer" className="mt-6 inline-flex items-center gap-2 text-sm text-accent hover:underline">
+                  <IconCompass size={17} /> {ar ? "جرّب هذا المثال في المستكشف" : "Try it in the explorer"}
+                </a>
+              )}
             </div>
           </section>
 
           <section id="explore" aria-labelledby="explore-h" className="mt-16 scroll-mt-24">
             <H2 id="explore-h">{ar ? "استكشف" : "Explore"}</H2>
-            <SkyExplorer lang={lang} />
+            {lesson.explore.kind === "sky-explorer" ? (
+              <SkyExplorer lang={lang} />
+            ) : (
+              <>
+                <p className="leading-relaxed text-muted">{t(lesson.explore.prompt, lang)}</p>
+                <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {exploreTools.map((tool) => (
+                    <li key={tool.id} className="flex flex-col rounded-2xl border border-line bg-surface/40 p-5">
+                      <span className="text-xs text-faint">{tool.provider}</span>
+                      <span className="mt-1 font-display text-xl">{t(tool.title, lang)}</span>
+                      <span className="mt-2 text-sm leading-relaxed text-muted">{t(tool.useCase, lang)}</span>
+                      <span className="mt-3 text-xs leading-relaxed text-faint">{t(tool.notModelled, lang)}</span>
+                      <span className="mt-auto pt-4 text-sm">
+                        <ExternalLink url={tool.href} lang={lang}>
+                          {ar ? "افتح الأداة" : "Open the tool"}
+                        </ExternalLink>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           <section id="activity" aria-labelledby="act-h" className="mt-16 scroll-mt-24">
@@ -193,19 +221,21 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
             <ol className="mt-6 space-y-0 border-s border-line">
               {lesson.activity.steps.map((s, i) => (
                 <li key={s.en} className="relative ps-8 pb-6 last:pb-0">
-                  <span className="absolute -start-[13px] top-0 grid h-[26px] w-[26px] place-items-center rounded-full border border-line-strong bg-bg font-mono text-xs ltr">
-                    {i + 1}
+                  <span className="absolute -start-[13px] top-0 grid h-[26px] w-[26px] place-items-center rounded-full border border-line-strong bg-bg font-mono text-xs">
+                    <span className="ltr">{i + 1}</span>
                   </span>
                   {t(s, lang)}
                 </li>
               ))}
             </ol>
-            <p className="mt-6 flex items-center gap-2 text-sm">
-              <IconTelescope size={17} className="text-accent" />
-              <ExternalLink url="https://stellarium.org/guide/" lang={lang}>
-                {ar ? "دليل Stellarium الرسمي" : "Official Stellarium guide"}
-              </ExternalLink>
-            </p>
+            {lesson.activity.link && (
+              <p className="mt-6 flex items-center gap-2 text-sm">
+                <IconTelescope size={17} className="text-accent" />
+                <ExternalLink url={lesson.activity.link.href} lang={lang}>
+                  {t(lesson.activity.link.label, lang)}
+                </ExternalLink>
+              </p>
+            )}
             <div className="mt-8">
               <ObservationRecord fields={lesson.observationFields} lang={lang} />
             </div>
@@ -257,6 +287,23 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
           </section>
 
           <SourceList ids={lesson.references} lang={lang} title={ar ? "المراجع" : "References"} />
+
+          <nav aria-label={ar ? "التنقّل بين الدروس" : "Lesson navigation"} className="no-print mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+            {prev ? (
+              <Link href={href(lang, `/learn/${prev.slug}`)} className="group rounded-2xl border border-line p-5 transition-colors hover:border-accent/50">
+                <span className="text-sm text-faint">{ar ? "الدرس السابق" : "Previous lesson"}</span>
+                <span className="mt-1 block font-display text-lg leading-snug group-hover:text-accent">{t(prev.title, lang)}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <Link href={href(lang, `/learn/${next.slug}`)} className="group rounded-2xl border border-line p-5 text-end transition-colors hover:border-accent/50">
+                <span className="text-sm text-faint">{ar ? "الدرس التالي" : "Next lesson"}</span>
+                <span className="mt-1 block font-display text-lg leading-snug group-hover:text-accent">{t(next.title, lang)}</span>
+              </Link>
+            )}
+          </nav>
         </article>
 
         <aside className="no-print hidden lg:block">
@@ -271,9 +318,12 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
                 </li>
               ))}
             </ol>
-            <Link href={href(lang, "/missions/orbit-investigator")} className="mt-10 block border border-line p-4 text-sm transition-colors hover:border-accent/50">
+            <Link
+              href={href(lang, next ? `/learn/${next.slug}` : "/missions/orbit-investigator")}
+              className="mt-10 block rounded-xl border border-line p-4 text-sm transition-colors hover:border-accent/50"
+            >
               <span className="eyebrow">{ar ? "بعد الدرس" : "Next up"}</span>
-              <span className="mt-1 block font-display text-lg">{ar ? "محقّق المدارات" : "Orbit Investigator"}</span>
+              <span className="mt-1 block font-display text-lg leading-snug">{next ? t(next.title, lang) : ar ? "محقّق المدارات" : "Orbit Investigator"}</span>
               <span className="mt-2 inline-flex items-center gap-1 text-accent">
                 {t(ui.common.open, lang)} <Fwd />
               </span>

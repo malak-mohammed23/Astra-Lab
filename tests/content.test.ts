@@ -12,7 +12,7 @@ import { tools } from "../data/tools.ts";
 import { sources } from "../data/sources.ts";
 import { glossary } from "../data/glossary.ts";
 import { guides } from "../data/guides.ts";
-import { lessons } from "../content/lessons/observing-the-sky.ts";
+import { lessons } from "../content/lessons/index.ts";
 import * as founder from "../data/founder.ts";
 import { ui } from "../lib/ui.ts";
 
@@ -141,6 +141,18 @@ describe("Publish gate", () => {
         if (u.status !== "available" && u.lessonSlug) problems.push(`${p.id}-${u.id}: has a lesson but is not marked available`);
       }
     assert.deepEqual(problems, []);
+  });
+
+  test("lessons are numbered 1..n within each path and quizzes are well formed", () => {
+    const problems: Problem[] = [];
+    for (const slug of new Set(lessons.map((l) => l.pathSlug))) {
+      const nums = lessons.filter((l) => l.pathSlug === slug).map((l) => l.number).sort((a, b) => a - b);
+      nums.forEach((n, i) => n !== i + 1 && problems.push(`${slug}: lesson numbers ${nums.join(",")}`));
+    }
+    for (const l of lessons)
+      for (const q of l.quiz)
+        if (q.correct < 0 || q.correct >= q.options.length) problems.push(`${l.id} ${q.id}: answer index out of range`);
+    assert.deepEqual([...new Set(problems)], []);
   });
 
   test("published lessons carry a visible review note", () => {

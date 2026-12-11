@@ -269,4 +269,114 @@ export const glossary: Term[] = [
     context: "All data missions",
     review: "draft",
   },
+  {
+    id: "celestial-pole",
+    term: { en: "Celestial pole", ar: "القطب السماوي" },
+    definition: {
+      en: "One of the two points on the sky directly above Earth’s North and South Poles, around which the sky appears to turn.",
+      ar: "إحدى نقطتين في السماء تقعان مباشرة فوق قطبي الأرض الشمالي والجنوبي، وتبدو السماء دائرة حولهما.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "sidereal-day",
+    term: { en: "Sidereal day", ar: "اليوم النجمي" },
+    definition: {
+      en: "The time Earth takes to rotate once relative to the distant stars: about 23 hours 56 minutes.",
+      ar: "الزمن الذي تستغرقه الأرض لتدور دورة واحدة بالنسبة إلى النجوم البعيدة: نحو 23 ساعة و56 دقيقة.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "circumpolar",
+    term: { en: "Circumpolar star", ar: "نجم حول قطبي" },
+    definition: {
+      en: "A star close enough to the celestial pole that, from a given latitude, it never sets below the horizon.",
+      ar: "نجم قريب من القطب السماوي بما يكفي لئلّا يغيب تحت الأفق أبدًا من خط عرض معيّن.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "celestial-equator",
+    term: { en: "Celestial equator", ar: "خط الاستواء السماوي" },
+    definition: {
+      en: "The projection of Earth’s equator onto the celestial sphere; the line of zero declination.",
+      ar: "إسقاط خط استواء الأرض على الكرة السماوية؛ وهو الخط الذي ميله صفر.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "astronomical-unit",
+    term: { en: "Astronomical unit (AU)", ar: "الوحدة الفلكية (AU)" },
+    definition: {
+      en: "A unit of distance of about 149.6 million km, close to the average Earth–Sun distance.",
+      ar: "وحدة مسافة تساوي نحو 149.6 مليون كيلومتر، وهي قريبة من متوسط المسافة بين الأرض والشمس.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "dwarf-planet",
+    term: { en: "Dwarf planet", ar: "كوكب قزم" },
+    definition: {
+      en: "A round body orbiting the Sun that has not cleared its orbital neighbourhood, such as Pluto or Ceres.",
+      ar: "جرم كروي يدور حول الشمس ولم يُخلِ جوار مداره، مثل بلوتو وسيريس.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "asteroid",
+    term: { en: "Asteroid", ar: "كويكب" },
+    definition: {
+      en: "A small rocky or metallic body orbiting the Sun; many are in the main belt between Mars and Jupiter.",
+      ar: "جرم صغير صخري أو معدني يدور حول الشمس؛ يقع كثير منها في الحزام الرئيسي بين المريخ والمشتري.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "comet",
+    term: { en: "Comet", ar: "مذنّب" },
+    definition: {
+      en: "An icy body orbiting the Sun that can develop a glowing coma and tails when it comes close to the Sun.",
+      ar: "جرم جليدي يدور حول الشمس، وقد تتكوّن له هالة متوهّجة وذيول عند اقترابه منها.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "light-year",
+    term: { en: "Light-year", ar: "السنة الضوئية" },
+    definition: {
+      en: "The distance light travels in one year, about 9.46 trillion km. It is a unit of distance, not time.",
+      ar: "المسافة التي يقطعها الضوء في سنة واحدة، نحو 9.46 تريليون كيلومتر. وهي وحدة مسافة لا زمن.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "nebula",
+    term: { en: "Nebula", ar: "سديم" },
+    definition: {
+      en: "A cloud of gas and dust in space; many nebulae are regions where stars form.",
+      ar: "سحابة من الغاز والغبار في الفضاء؛ وكثير من السدم مناطق تتكوّن فيها النجوم.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
+  {
+    id: "galaxy",
+    term: { en: "Galaxy", ar: "مجرّة" },
+    definition: {
+      en: "A huge gravitationally bound system of stars, gas, dust and dark matter, such as the Milky Way.",
+      ar: "نظام هائل من النجوم والغاز والغبار والمادة المظلمة تربطه الجاذبية، مثل درب التبانة.",
+    },
+    context: "LP01",
+    review: "draft",
+  },
 ];
