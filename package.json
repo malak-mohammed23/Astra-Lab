@@ -1,0 +1,33 @@
+{
+  "name": "astra-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ASTRA LAB — bilingual (English/Arabic) astronomy and astrophysics learning platform.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-reporter=spec tests/*.test.ts"
+  },
+  "dependencies": {
+    "@remotion/player": "4.0.549",
+    "lucide-react": "1.89.0",
+    "motion": "15.0.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
