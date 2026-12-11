@@ -24,8 +24,8 @@ export function HeroPhoto({ lang }: { lang: Locale }) {
         </h1>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
           {tr(
-            "Short lessons, real physics you can run, and missions that end with a report written from your own evidence.",
-            "دروس قصيرة، وفيزياء حقيقية تشغّلها بنفسك، ومهام تنتهي بتقرير تكتبه من أدلتك أنت.",
+            "Short lessons, an educational Newtonian orbit model you can run, and missions that end with a report written from your own evidence.",
+            "دروس قصيرة، ونموذج مداري نيوتني تعليمي تشغّله بنفسك، ومهام تنتهي بتقرير تكتبه من أدلتك أنت.",
           )}
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">

@@ -82,8 +82,8 @@ export const projects: Entry[] = [
     status: { en: "Ongoing", ar: "مستمر" },
     when: "2026",
     text: {
-      en: "A bilingual astronomy platform that connects lessons, real physics models and guided missions. Built openly, with every source cited and every model’s limits shown.",
-      ar: "منصة فلك ثنائية اللغة تربط الدروس بالنماذج الفيزيائية الحقيقية والمهام الموجّهة. تُبنى بشفافية، مع ذكر كل مصدر وإظهار حدود كل نموذج.",
+      en: "A bilingual astronomy platform that connects lessons, educational physics models and guided missions. Built openly, with every source cited and every model’s limits shown.",
+      ar: "منصة فلك ثنائية اللغة تربط الدروس بالنماذج الفيزيائية التعليمية والمهام الموجّهة. تُبنى بشفافية، مع ذكر كل مصدر وإظهار حدود كل نموذج.",
     },
   },
   {

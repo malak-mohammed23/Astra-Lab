@@ -117,7 +117,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Reveal>
           <div className="grid overflow-hidden rounded-3xl border border-line bg-surface lg:grid-cols-[1.1fr_1fr]">
             <div className="p-8 sm:p-12">
-              <p className="text-sm text-faint">{ar ? "المهمة المفتوحة الآن" : "Open now"}</p>
+              <p className="text-sm text-faint">{ar ? "نموذج عامل — بانتظار المراجعة" : "Working model — review pending"}</p>
               <h2 id="feat-h" className="mt-2 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
                 {t(m1.title, lang)}
               </h2>

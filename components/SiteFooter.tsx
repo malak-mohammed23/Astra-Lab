@@ -4,6 +4,7 @@ import { href, t, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 import { LogoMark } from "./brand/LogoMark";
 import { Scene } from "./remotion/Scene";
+import { sources } from "@/data/sources";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteFooter({ lang }: { lang: Locale }) {
@@ -17,7 +18,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
   const promises = [
     { Icon: Languages, en: "English & Arabic", ar: "عربي وإنجليزي" },
     { Icon: EyeOff, en: "No tracking", ar: "بلا تتبّع" },
-    { Icon: ShieldCheck, en: "Sources cited", ar: "مصادر موثّقة" },
+    { Icon: ShieldCheck, en: "Sources listed", ar: "مصادر مذكورة" },
   ];
 
   return (
@@ -34,8 +35,8 @@ export function SiteFooter({ lang }: { lang: Locale }) {
               </h2>
               <p className="mt-4 text-faint">
                 {ar
-                  ? "ابدأ بدرس قصير، ثم شغّل نموذجًا فيزيائيًا حقيقيًا واكتب تقريرك الأول."
-                  : "Start with a short lesson, then run a real physics model and write your first report."}
+                  ? "ابدأ بدرس قصير، ثم شغّل نموذجًا مداريًا تعليميًا واكتب تقريرك الأول."
+                  : "Start with a short lesson, then run an educational orbit model and write your first report."}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
@@ -101,7 +102,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
                   className="mt-6 inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-xs text-muted transition-colors hover:text-ink"
                 >
                   <Library className="h-3.5 w-3.5" aria-hidden="true" />
-                  {ar ? "29 مصدرًا موثّقًا" : "29 documented sources"}
+                  {ar ? `${sources.length} مصدرًا مسجّلًا` : `${sources.length} sources recorded`}
                 </Link>
               )}
             </nav>

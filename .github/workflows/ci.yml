@@ -1,0 +1,31 @@
+name: CI
+
+# Runs on every push and pull request: type-check, tests (physics + content
+# integrity) and a production build. Audit item P0-13.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.x" # the project needs Node >= 22.18
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Tests (physics model + content integrity)
+        run: npm test
+
+      - name: Production build
+        run: npm run build

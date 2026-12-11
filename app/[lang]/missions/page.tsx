@@ -51,7 +51,7 @@ export default async function Missions({ params }: { params: Promise<{ lang: str
                 {open && (
                   <span className="absolute end-5 top-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent">
                     <IconSpark size={14} />
-                    {ar ? "مفتوحة الآن" : "Open now"}
+                    {ar ? "نموذج أولي" : "Prototype"}
                   </span>
                 )}
               </div>

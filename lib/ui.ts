@@ -21,6 +21,7 @@ export const ui = {
     glossary: { en: "Glossary", ar: "المصطلحات" },
     about: { en: "About & Method", ar: "عن المنصة ومنهجها" },
     founder: { en: "Founder", ar: "المؤسِّسة" },
+    aboutShort: { en: "About", ar: "عن المنصة" },
     privacy: { en: "Privacy", ar: "الخصوصية" },
   },
 

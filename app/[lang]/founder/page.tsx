@@ -39,8 +39,8 @@ const featured: { title: L; kind: L; figure: string; figureLabel: L; text: L; li
     figure: "14 / 14",
     figureLabel: { en: "physics validation tests passing", ar: "اختبار تحقّق فيزيائي ناجح" },
     text: {
-      en: "This platform: bilingual lessons, a real Newtonian orbit model and guided missions that end in a written report.",
-      ar: "هذه المنصة: دروس ثنائية اللغة، ونموذج مداري نيوتني حقيقي، ومهام موجّهة تنتهي بتقرير مكتوب.",
+      en: "This platform: bilingual lessons, an educational Newtonian orbit model and guided missions that end in a written report.",
+      ar: "هذه المنصة: دروس ثنائية اللغة، ونموذج مداري نيوتني تعليمي، ومهام موجّهة تنتهي بتقرير مكتوب.",
     },
     link: "/missions/orbit-investigator",
   },

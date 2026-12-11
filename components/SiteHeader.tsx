@@ -18,6 +18,7 @@ const items = [
   { key: "guides", path: "/guides" },
   { key: "glossary", path: "/glossary" },
   { key: "founder", path: "/founder" },
+  { key: "aboutShort", path: "/about" },
 ] as const;
 
 export function SiteHeader({ lang }: { lang: Locale }) {
@@ -69,7 +70,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6 xl:gap-8">
             <Link href={href(lang)} className="flex items-center gap-2.5" aria-label="ASTRA LAB — home">
               <Logo />
               <Wordmark />
@@ -82,7 +83,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
                     key={it.key}
                     href={href(lang, it.path)}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-md px-3 py-1.5 text-sm font-medium transition-all duration-150 ${
+                    className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium transition-all xl:px-3 duration-150 ${
                       active ? "bg-surface-2 text-ink" : "text-faint hover:bg-surface-2/70 hover:text-ink"
                     }`}
                   >
@@ -99,7 +100,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="ms-1.5">
               <Link
                 href={href(lang, "/learn/observing-the-sky")}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90"
               >
                 {ar ? "ابدأ التعلّم" : "Start learning"}
               </Link>
@@ -135,7 +136,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
             transition={{ duration: 0.25 }}
           >
             <div className="space-y-0.5 px-4 py-3">
-              {[...items, { key: "about" as const, path: "/about" }].map((it) => (
+              {items.map((it) => (
                 <Link
                   key={it.key}
                   href={href(lang, it.path)}
