@@ -12,7 +12,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
   const cols = [
     { title: { en: "Learn", ar: "تعلّم" }, links: [["academy", "/academy"], ["guides", "/guides"], ["glossary", "/glossary"]] as const },
     { title: { en: "Investigate", ar: "تحقّق" }, links: [["simulations", "/simulations"], ["missions", "/missions"], ["library", "/library"]] as const },
-    { title: { en: "Project", ar: "المشروع" }, links: [["about", "/about"], ["privacy", "/privacy"]] as const },
+    { title: { en: "Project", ar: "المشروع" }, links: [["founder", "/founder"], ["about", "/about"], ["privacy", "/privacy"]] as const },
   ];
   const promises = [
     { Icon: Languages, en: "English & Arabic", ar: "عربي وإنجليزي" },

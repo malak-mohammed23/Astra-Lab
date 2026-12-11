@@ -17,6 +17,7 @@ const items = [
   { key: "library", path: "/library" },
   { key: "guides", path: "/guides" },
   { key: "glossary", path: "/glossary" },
+  { key: "founder", path: "/founder" },
 ] as const;
 
 export function SiteHeader({ lang }: { lang: Locale }) {

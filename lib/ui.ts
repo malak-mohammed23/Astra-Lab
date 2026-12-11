@@ -20,6 +20,7 @@ export const ui = {
     guides: { en: "Guides", ar: "الأدلة" },
     glossary: { en: "Glossary", ar: "المصطلحات" },
     about: { en: "About & Method", ar: "عن المنصة ومنهجها" },
+    founder: { en: "Founder", ar: "المؤسِّسة" },
     privacy: { en: "Privacy", ar: "الخصوصية" },
   },
 

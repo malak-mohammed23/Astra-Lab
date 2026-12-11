@@ -22,6 +22,7 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
         ["جدول أدلة المهمة وملاحظاتك", "تبقى في تبويب المتصفح فقط وتُمسح عند إعادة التحميل. احتفظ بها عبر CSV أو الطباعة."],
         ["سجل الملاحظة", "لا يُحفظ. اكتب المدينة أو المنطقة فقط، لا عنوانًا دقيقًا."],
         ["الروابط الخارجية", "تفتح مواقع جهات أخرى لها سياسات خصوصية خاصة بها."],
+        ["صورة صفحة المؤسِّسة", "تُحمَّل مباشرة من GitHub، لذا يتصل متصفحك بخوادم GitHub عند فتح تلك الصفحة."],
       ]
     : [
         ["Accounts", "None. No sign-in and no learner profiles."],
@@ -30,6 +31,7 @@ export default async function Privacy({ params }: { params: Promise<{ lang: stri
         ["Mission evidence table and notes", "Stay in your browser tab only and are cleared on reload. Keep them with CSV or Print."],
         ["Observation record", "Not stored. Write a city or area only — never a precise address."],
         ["External links", "Open other organizations’ sites, which have their own privacy policies."],
+        ["Founder page photo", "Loaded directly from GitHub, so your browser contacts GitHub’s servers when you open that page."],
       ];
   return (
     <>
