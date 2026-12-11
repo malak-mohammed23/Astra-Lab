@@ -204,9 +204,15 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
                       <span className="mt-2 text-sm leading-relaxed text-muted">{t(tool.useCase, lang)}</span>
                       <span className="mt-3 text-xs leading-relaxed text-faint">{t(tool.notModelled, lang)}</span>
                       <span className="mt-auto pt-4 text-sm">
-                        <ExternalLink url={tool.href} lang={lang}>
-                          {ar ? "افتح الأداة" : "Open the tool"}
-                        </ExternalLink>
+                        {tool.kind === "original" ? (
+                          <Link href={href(lang, tool.href)} className="inline-flex items-center gap-1 font-medium text-accent hover:underline">
+                            {ar ? "افتح الأداة" : "Open the tool"} <Fwd />
+                          </Link>
+                        ) : (
+                          <ExternalLink url={tool.href} lang={lang}>
+                            {ar ? "افتح الأداة" : "Open the tool"}
+                          </ExternalLink>
+                        )}
                       </span>
                     </li>
                   ))}

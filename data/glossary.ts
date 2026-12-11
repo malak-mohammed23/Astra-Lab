@@ -379,4 +379,124 @@ export const glossary: Term[] = [
     context: "LP01",
     review: "draft",
   },
+  {
+    id: "wavelength",
+    term: { en: "Wavelength (λ)", ar: "الطول الموجي (λ)" },
+    definition: {
+      en: "The distance between two neighbouring crests of a wave. For light, it determines the colour or band.",
+      ar: "المسافة بين قمّتين متجاورتين في الموجة. وفي الضوء يحدّد اللون أو النطاق.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "frequency",
+    term: { en: "Frequency (f)", ar: "التردد (f)" },
+    definition: {
+      en: "The number of wave crests passing a point each second, measured in hertz (Hz). For light, c = λf.",
+      ar: "عدد قمم الموجة التي تمر بنقطة كل ثانية، ويُقاس بالهرتز (Hz). وفي الضوء c = λf.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "photon",
+    term: { en: "Photon", ar: "الفوتون" },
+    definition: {
+      en: "A packet of electromagnetic energy. Its energy is E = hf, so higher-frequency light has more energetic photons.",
+      ar: "حزمة من الطاقة الكهرومغناطيسية. طاقتها E = hf، فالضوء الأعلى ترددًا فوتوناته أعلى طاقة.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "electromagnetic-spectrum",
+    term: { en: "Electromagnetic spectrum", ar: "الطيف الكهرومغناطيسي" },
+    definition: {
+      en: "The full range of light: radio, microwave, infrared, visible, ultraviolet, X-rays and gamma rays.",
+      ar: "المدى الكامل للضوء: الراديو، والموجات الدقيقة، وتحت الحمراء، والمرئي، وفوق البنفسجية، والسينية، وأشعة غاما.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "blackbody",
+    term: { en: "Blackbody", ar: "الجسم الأسود" },
+    definition: {
+      en: "An ideal object that absorbs all light and emits a thermal spectrum that depends only on its temperature.",
+      ar: "جسم مثالي يمتص كل الضوء، ويُصدر طيفًا حراريًا لا يعتمد إلا على درجة حرارته.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "peak-wavelength",
+    term: { en: "Peak wavelength (Wien’s law)", ar: "طول موجة الذروة (قانون فين)" },
+    definition: {
+      en: "The wavelength at which a blackbody emits most strongly: λ_peak = b / T, with b ≈ 2.898 × 10⁻³ m·K.",
+      ar: "الطول الموجي الذي يُصدر عنده الجسم الأسود بأقوى شدة: λ_peak = b / T، حيث b ≈ 2.898 × 10⁻³ م·كلفن.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "inverse-square-law",
+    term: { en: "Inverse-square law", ar: "قانون التربيع العكسي" },
+    definition: {
+      en: "A quantity that falls off as 1/d²: doubling the distance makes it four times smaller. Gravity and brightness both follow it.",
+      ar: "كمية تتناقص بنسبة 1/d²: مضاعفة المسافة تجعلها أصغر بأربع مرات. وتتبعه الجاذبية والسطوع كلاهما.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "magnitude",
+    term: { en: "Magnitude", ar: "القدر" },
+    definition: {
+      en: "A scale of brightness on which smaller numbers mean brighter; a difference of 5 magnitudes is a factor of 100.",
+      ar: "مقياس للسطوع تعني فيه الأرقام الأصغر سطوعًا أكبر؛ والفرق بمقدار 5 أقدار يعادل عامل 100.",
+    },
+    context: "LP02",
+    review: "draft",
+  },
+  {
+    id: "hr-diagram",
+    term: { en: "H–R diagram", ar: "مخطط H–R" },
+    definition: {
+      en: "The Hertzsprung–Russell diagram: stars plotted by luminosity against surface temperature, with hot stars on the left.",
+      ar: "مخطط هرتزشبرونغ–راسل: تُرسم فيه النجوم حسب لمعانها الذاتي مقابل درجة حرارة سطحها، والنجوم الساخنة على اليسار.",
+    },
+    context: "LP02, M002",
+    review: "draft",
+  },
+  {
+    id: "main-sequence",
+    term: { en: "Main sequence", ar: "النسق الرئيسي" },
+    definition: {
+      en: "The band on the H–R diagram where stars fuse hydrogen in their cores; about 90% of stars, including the Sun, lie on it.",
+      ar: "الشريط على مخطط H–R الذي تقع فيه النجوم التي تدمج الهيدروجين في لبّها؛ ويقع عليه نحو 90% من النجوم، ومنها الشمس.",
+    },
+    context: "LP02, M002",
+    review: "draft",
+  },
+  {
+    id: "white-dwarf",
+    term: { en: "White dwarf", ar: "القزم الأبيض" },
+    definition: {
+      en: "The hot, dim, Earth-sized remnant left when a Sun-like star has used up its nuclear fuel.",
+      ar: "بقايا ساخنة خافتة بحجم الأرض تقريبًا، يخلّفها نجم يشبه الشمس بعد أن يستنفد وقوده النووي.",
+    },
+    context: "LP02, M002",
+    review: "draft",
+  },
+  {
+    id: "spectral-type",
+    term: { en: "Spectral type", ar: "النوع الطيفي" },
+    definition: {
+      en: "A classification of stars by their spectra, in order of decreasing temperature: O, B, A, F, G, K, M. The Sun is type G.",
+      ar: "تصنيف للنجوم حسب أطيافها، بترتيب تنازلي لدرجة الحرارة: O وB وA وF وG وK وM. والشمس من النوع G.",
+    },
+    context: "LP02, M002",
+    review: "draft",
+  },
 ];

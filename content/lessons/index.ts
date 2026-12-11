@@ -4,11 +4,29 @@ import { earthsRotation } from "./earths-rotation.ts";
 import { celestialCoordinates } from "./celestial-coordinates.ts";
 import { solarSystemScale } from "./solar-system-scale.ts";
 import { starsNebulaeGalaxies } from "./stars-nebulae-galaxies.ts";
+import { gravityAndOrbits } from "./gravity-and-orbits.ts";
+import { lightAndSpectrum } from "./light-and-spectrum.ts";
+import { blackbodyRadiation } from "./blackbody-radiation.ts";
+import { luminosityAndBrightness } from "./luminosity-and-brightness.ts";
+import { hrDiagram } from "./hr-diagram.ts";
 
 export type { Lesson };
 
 /** All written lessons, in path order. */
-export const lessons: Lesson[] = [observingTheSky, earthsRotation, celestialCoordinates, solarSystemScale, starsNebulaeGalaxies];
+export const lessons: Lesson[] = [
+  // LP01 — Astronomy Foundations
+  observingTheSky,
+  earthsRotation,
+  celestialCoordinates,
+  solarSystemScale,
+  starsNebulaeGalaxies,
+  // LP02 — Introduction to Astrophysics
+  gravityAndOrbits,
+  lightAndSpectrum,
+  blackbodyRadiation,
+  luminosityAndBrightness,
+  hrDiagram,
+];
 
 export const getLesson = (slug: string) => lessons.find((l) => l.slug === slug);
 
